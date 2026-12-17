@@ -1,69 +1,96 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Révi’Fonds · EPEH BTS MHR</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f6e7a"><link rel="apple-touch-icon" href="icon-192.png">
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Révi’Budget</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f7b8a"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fbf6ea;color:#243033;font:16px/1.5 system-ui,sans-serif}
-main{max-width:640px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 14px 30px}
-h1{margin:0;color:#0f6e7a}h2{font-size:1.2rem;color:var(--t,#0f6e7a)}h3{font-size:1.05rem;margin:.2em 0}
-.card{background:#fff;border-radius:16px;padding:14px;margin:12px 0;border-top:5px solid var(--t,#e8741e)}
-button{font:inherit;border:2px solid #d9cfba;background:#fff;color:inherit;border-radius:12px;padding:12px;min-height:48px;cursor:pointer}
-.nav,.tab,.go{border-color:var(--t,#0f6e7a)}.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0}.tab{flex:none}.tab.on{background:var(--t,#0f6e7a);color:#fff}
-.rep{display:block;width:100%;text-align:left;margin:7px 0}.rep.ok{background:#2f9e44;border-color:#2f9e44;color:#fff}.rep.ko{background:#d62828;border-color:#d62828;color:#fff}
-.go{display:block;width:100%;text-align:left}progress{width:100%;height:14px;accent-color:#e8741e}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{border:1px solid #d9cfba;padding:5px;text-align:left}
-.f{border:2px solid #e8741e;border-radius:12px;padding:10px;text-align:center;font-weight:700;background:#fff5e9}
-svg{display:block;width:100%;height:auto;margin:8px 0}.fl{display:block;width:100%;min-height:110px;margin:8px 0}.fl.v{background:#0f6e7a;color:#fff}footer{text-align:center;font-size:.8rem;padding:16px}
+:root{--iv:#fbf6e9;--or:#e8791d;--ca:#0f7b8a;--tx:#2b2b2b;--th:#0f7b8a}
+*{box-sizing:border-box}body{margin:0;background:var(--iv);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:640px;margin:0 auto;padding:12px;overflow-x:hidden}h1{font-size:1.5rem;margin:.2em 0;color:var(--ca)}h2{font-size:1.15rem;color:var(--th)}h3{font-size:1rem}
+.sub{color:#666;margin:0 0 10px}.bar{height:12px;background:#e6dfc9;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
+.card{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 4px #0002;border-left:8px solid var(--th)}
+button{font:inherit;border:0;border-radius:14px;padding:12px 14px;min-height:48px;cursor:pointer;background:#fff;color:var(--tx);border:2px solid #d9d0b4;text-align:left;width:100%;margin:5px 0}
+.nav{background:var(--ca);color:#fff;border-color:var(--ca);text-align:center;width:auto}.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 0}.tabs .nav{white-space:nowrap;flex:none;background:#fff;color:var(--ca)}.tabs .nav.on{background:var(--or);color:#fff;border-color:var(--or)}
+.ans.ok{background:#2f9e44;color:#fff;border-color:#2f9e44}.ans.ko{background:#d62828;color:#fff;border-color:#d62828}
+.q{background:#fff;border-radius:14px;padding:12px;margin:10px 0}.ex{display:none;background:#fff4e0;border-radius:10px;padding:8px;margin-top:6px}.q[data-done] .ex{display:block}
+.formule{border:2px solid var(--or);background:#fff4e0;border-radius:12px;padding:10px;text-align:center;font-weight:600;margin:8px 0}.ret{background:#e3f3f5;border-radius:14px;padding:10px 14px}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:.85rem;width:100%}td,th{border:1px solid #d9d0b4;padding:5px;text-align:left}th{background:#e3f3f5}
+svg{max-width:100%;height:auto;display:block;margin:8px auto}.fcard{background:#fff;border:2px solid var(--or);border-radius:16px;padding:20px;min-height:110px;margin:8px 0;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}.fcard.flip{background:var(--ca);color:#fff;border-color:var(--ca)}
+.rep{display:none;border-left:4px solid #2f9e44;padding-left:8px;margin-top:6px}.rep.on{display:block}.tg{width:auto;background:var(--or);color:#fff;border-color:var(--or);min-height:40px}
+.done{color:#2f9e44;font-weight:700}footer{text-align:center;color:#777;font-size:.8rem;padding:16px}.inst{font-size:.85rem;background:#e3f3f5;border-radius:12px;padding:8px;margin-top:12px}
 </style></head><body><main id="app"></main><footer>Révisions BTS · DUMAS · ILLKIRCH</footer>
 <script>
-const T=r=>'<div class="tw"><table>'+r.map((l,i)=>'<tr>'+l.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')+'</table></div>';
-const S=(h,b,l)=>`<svg viewBox="0 0 320 ${h}" role="img" aria-label="${l}" font-size="13" text-anchor="middle" font-family="sans-serif">${b}</svg>`;
-const R=(x,y,w,h,c,t,f='#fff')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${c}"/><text x="${x+w/2}" y="${y+h/2+5}" fill="${f}">${t}</text>`;
-const org=(top,k)=>S(60+k.length*38,R(60,4,200,34,'#0f6e7a',top)+`<path d="M80 38V${73+(k.length-1)*38}" stroke="#0f6e7a" stroke-width="3"/>`+k.map((t,i)=>`<path d="M80 ${73+i*38}h20" stroke="#0f6e7a" stroke-width="3"/>`+R(100,57+i*38,200,32,'#e8741e',t,'#243033')).join(''),top);
-const bars=d=>{const m=Math.max(...d.map(x=>x[1]));return S(170,d.map(([n,v],i)=>{const x=20+i*100,h=v/m*115;return R(x,140-h,80,h,i%2?'#e8741e':'#0f6e7a','')+`<text x="${x+40}" y="${134-h}">${v.toLocaleString('fr-FR')} €</text><text x="${x+40}" y="160">${n}</text>`}).join(''),'Comparaison de montants')};
-
-const THEMES=[{nom:'La reprise d’entreprise',couleur:'#0f6e7a',chapitres:[{
-id:'c3',titre:'Évaluer le fonds de commerce',
-intro:'Avant de reprendre un hôtel, un bar ou un restaurant, il faut savoir précisément ce que l’on achète. Il faut aussi vérifier que le prix demandé est cohérent. Pour cela, on croise plusieurs méthodes d’évaluation.',
+const X=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" role="img" font-family="system-ui,sans-serif" font-size="12">${b}</svg>`;
+const bx=(x,y,w,h,c,t,tc)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${c}"/><text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" fill="${tc||'#fff'}">${t}</text>`;
+const IL={
+ca:X(320,70,bx(5,15,90,40,'#0f7b8a','Couverts')+'<text x="108" y="41" font-size="20">×</text>'+bx(125,15,90,40,'#e8791d','Panier moyen')+'<text x="228" y="41" font-size="20">=</text>'+bx(245,15,70,40,'#2f9e44','CA HT')),
+mat:X(320,110,'<text x="5" y="18">Restauration</text>'+bx(110,5,100,20,'#e8791d','25 à 35 %')+'<text x="5" y="53">Petit-déjeuner</text>'+bx(110,40,70,20,'#0f7b8a','15 à 25 %')+'<text x="5" y="88">Boissons</text>'+bx(110,75,70,20,'#0f7b8a','15 à 25 %')),
+per:X(320,70,bx(5,15,200,40,'#0f7b8a','Salaires bruts')+bx(205,15,110,40,'#e8791d','Charges patronales')+'<text x="5" y="10">Coût du personnel =</text>'),
+cr:X(320,100,bx(5,10,60,80,'#0f7b8a','CA')+'<text x="72" y="55">→</text>'+bx(85,30,60,60,'#e8791d','Charges')+'<text x="152" y="55">→</text>'+bx(165,50,60,40,'#0f7b8a','Rés. exploit.')+'<text x="232" y="75">→</text>'+bx(245,60,70,30,'#2f9e44','Rés. net')),
+cas:X(320,60,bx(0,10,100,40,'#e8791d','Matières 30 %')+bx(100,10,110,40,'#0f7b8a','Personnel 32 %')+bx(210,10,110,40,'#2f9e44','Autres + résultat'))};
+const APP={nom:"Révi’Budget",matiere:"EPEH",niveau:"BTS MHR · 2ème année",themes:[{id:"t1",nom:"Budget prévisionnel et résultat",couleur:"#0f7b8a"}],
+chapitres:[{id:"c10",theme:"t1",num:10,titre:"Le budget prévisionnel d’exploitation du projet",
+cours:{intro:"Avant d’ouvrir un hôtel ou un restaurant, le porteur de projet doit prouver au banquier que l’activité sera rentable. Le budget prévisionnel d’exploitation répond à cette question : il chiffre les ventes attendues, puis tous les coûts, et en déduit un résultat. Tout part de la prévision du chiffre d’affaires : une erreur sur ce point se répercute sur chaque ligne suivante. Ensuite, on estime les coûts matières, le personnel, les frais généraux et les coûts d’occupation. On les assemble dans un compte de résultat prévisionnel sur plusieurs années. Enfin, on calcule la capacité d’autofinancement, qui indique si l’activité dégage assez de ressources. Ce budget doit rester cohérent avec le plan de financement et la trésorerie.",
 sections:[
-['Trois notions à distinguer',org('Fonds de commerce',['Éléments corporels','Fonds commercial','dont droit au bail'])+T([['Notion','Ce que c’est'],['Fonds de commerce','Ensemble de biens corporels et incorporels réunis pour exploiter une clientèle (universalité de fait)'],['Fonds commercial','Partie incorporelle du fonds qui attire et retient la clientèle'],['Droit au bail','Droit de rester dans les locaux loués et d’obtenir le renouvellement du bail ; il prend de la valeur si le loyer est avantageux ou l’emplacement recherché']])],
-['Ce que l’on achète',org('Le repreneur acquiert',['Clientèle, enseigne, nom','Bail, licences, marques','Matériel, mobilier, stocks'])+T([['Compris','Non compris'],['Éléments incorporels et corporels d’exploitation','Murs, créances, dettes']])+'<p><b>Salariés :</b> les contrats de travail ne sont pas des éléments du fonds, mais ils sont <b>transférés automatiquement</b> au repreneur (art. L1224-1 du Code du travail).</p>'],
-['Les méthodes d’évaluation',S(70,R(4,15,92,40,'#0f6e7a','CA')+R(114,15,92,40,'#e8741e','EBE','#243033')+R(224,15,92,40,'#0f6e7a','Actif net'),'Trois méthodes')+'<p class="f">Valeur = CA annuel moyen TTC × coefficient</p><p class="f">Valeur = EBE × coefficient (souvent 3 à 6)</p><p class="f">EBE = CA HT − achats consommés − charges externes − impôts et taxes − charges de personnel</p><p class="f">Valeur = actif net comptable corrigé + goodwill</p>'+T([['Barème indicatif','% du CA TTC'],['Hôtel','80 à 150 %'],['Restaurant traditionnel','50 à 100 %'],['Bar-brasserie','80 à 120 %']])+T([['Méthode','Atout','Limite'],['Barème sur CA','Simple, répandue','Ignore charges, rentabilité, état du matériel'],['EBE','Mesure la rentabilité','Coefficient à justifier'],['Actif net corrigé','Part du patrimoine réel','Technique à mettre en œuvre']])]],
-retenir:['Les murs ne font pas partie du fonds.','Le fonds commercial est une composante du fonds de commerce.','Le barème sur CA donne un simple ordre de grandeur.','L’EBE mesure la performance avant amortissements, charges financières et impôt sur les bénéfices.','On croise les méthodes, on analyse le qualitatif, puis on négocie.'],
-cas:{org:'La brasserie « Le Quai des Épices » (cas fictif)',
-docs:[['Document 1 : le projet','<p>Mme Roy veut reprendre cette brasserie située près d’une gare. Le bail a un loyer modéré, la clientèle est fidèle, mais la cuisine devra être rénovée. Le vendeur demande 520 000 €. Barème retenu : 90 % du CA TTC moyen. Coefficient d’EBE : 5.</p>'],['Document 2 : données chiffrées',T([['Élément','Montant'],['CA TTC N-2','540 000 €'],['CA TTC N-1','560 000 €'],['CA TTC N','580 000 €'],['CA HT N','500 000 €'],['Achats consommés N','150 000 €'],['Charges externes N','80 000 €'],['Impôts et taxes N','10 000 €'],['Charges de personnel N','185 000 €']])]],
-svg:bars([['Barème',504000],['EBE × 5',375000],['Prix demandé',520000]]),
-q:[[2,'Évaluez le fonds par la méthode du barème.','CA TTC moyen = (540 000 + 560 000 + 580 000) / 3 = 560 000 €. Valeur = 560 000 × 90 % = 504 000 €.'],[3,'Calculez l’EBE de N, puis la valeur du fonds par l’EBE.','EBE = 500 000 − 150 000 − 80 000 − 10 000 − 185 000 = 75 000 €. Valeur = 75 000 × 5 = 375 000 €.'],[4,'Conseillez Mme Roy sur le prix demandé.','Les 520 000 € dépassent le barème (écart de 16 000 €) et surtout la valeur par la rentabilité (écart de 145 000 €). La moyenne des deux méthodes est de 439 500 €. L’emplacement, le loyer et la clientèle sont des atouts ; les travaux de cuisine justifient une baisse. Il est conseillé de négocier autour de 440 000 € au plus et de vérifier la capacité de remboursement.']]},
-qcm:[
-['Quel bien ne fait pas partie du fonds de commerce ?',['L’immeuble','L’enseigne','Le mobilier','La licence'],0,'Les murs relèvent de l’immobilier, distinct du fonds.'],
-['Le fonds commercial désigne surtout :',['les stocks','des éléments incorporels','les dettes','les murs'],1,'Il regroupe ce qui, sans être matériel, attire la clientèle.'],
-['Le droit au bail prend de la valeur quand :',['le loyer dépasse le marché','le local est vétuste','le loyer est inférieur au marché','le stock augmente'],2,'Un loyer avantageux est recherché par un repreneur.'],
-['La méthode des barèmes applique un coefficient :',['au résultat net','au capital','à la trésorerie','au chiffre d’affaires'],3,'Le barème porte sur le CA, généralement TTC.'],
-['L’EBE est calculé avant :',['les achats','les amortissements','les salaires','les charges externes'],1,'Les amortissements sont déduits après l’EBE.'],
-['Le goodwill correspond à :',['une dette fiscale','la valeur du stock','un supplément lié à la clientèle, la notoriété, l’emplacement','un loyer d’avance'],2,'C’est la survaleur acceptée au-delà de la valeur des biens.']],
-vf:[['Le fonds de commerce comprend toujours les murs.',false,'Les murs n’en font pas partie.'],['La clientèle est un élément essentiel du fonds.',true,'Sans clientèle, il n’y a pas de fonds.'],['Le repreneur reprend automatiquement les créances et les dettes du vendeur.',false,'En principe, elles restent au vendeur.'],['La méthode de l’EBE tient compte de la rentabilité.',true,'L’EBE mesure la performance de l’exploitation.'],['Une seule méthode suffit pour fixer le prix.',false,'Il faut croiser les approches.']],
-cartes:[['Fonds de commerce','Ensemble de biens corporels et incorporels servant à exploiter une clientèle'],['Achalandage','Clientèle de passage attirée par l’emplacement'],['Droit au bail','Droit d’occuper le local loué et d’obtenir le renouvellement'],['EBE','Ressource dégagée par l’exploitation, avant amortissements, charges financières et impôt sur les bénéfices'],['Goodwill','Survaleur payée au-delà de la valeur des biens'],['Barème','Coefficient appliqué au CA selon l’activité']]
-}]}];
-
-const app=document.getElementById('app');let P={};try{P=JSON.parse(localStorage.getItem('revi')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('revi',JSON.stringify(P))}catch(e){}};
-const done=c=>{const p=P[c.id]||{};return !!(p.qcm&&p.vf&&p.cartes)};
-const mark=(c,k)=>{(P[c.id]=P[c.id]||{})[k]=1;save()};
-const el=(tag,cls,html)=>{const e=document.createElement(tag);e.className=cls||'';e.innerHTML=html||'';return e};
-function home(){app.style.setProperty('--t','#0f6e7a');const all=THEMES.flatMap(t=>t.chapitres),n=all.filter(done).length;
-app.innerHTML=`<h1>EPEH</h1><p>BTS MHR 2ᵉ année</p><progress max="${all.length}" value="${n}"></progress><p>${n} chapitre(s) validé(s) sur ${all.length}</p>`;
-THEMES.forEach(t=>{const s=el('section','',`<h2 style="color:${t.couleur}">${t.nom}</h2>`);t.chapitres.forEach(c=>{const b=el('button','go',`<h3>${c.titre}</h3>${done(c)?'✅ Validé':'À réviser'}`);b.style.borderColor=t.couleur;b.onclick=()=>open(c,t,0);s.append(b)});app.append(s)});
-app.append(el('div','card','<h3>Installer l’appli</h3><p><b>Android (Chrome) :</b> menu ⋮ puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</p><p><b>iPhone (Safari) :</b> bouton Partager puis « Sur l’écran d’accueil ».</p>'))}
-function quiz(box,c,key,list){let n=0,score=0;const res=el('p','f score',`Score : 0 / ${list.length}`);
-list.forEach(([q,opts,good,why],i)=>{const d=el('div','card q',`<h3>${i+1}. ${q}</h3>`),x=el('p');
-opts.forEach((o,j)=>{const b=el('button','rep',o);b.onclick=()=>{const block=b.closest('.q'),all=block.querySelectorAll('.rep');if(block.dataset.fait)return;block.dataset.fait=1;
-if(j===good){b.classList.add('ok');score++}else{b.classList.add('ko');all[good].classList.add('ok')}
-x.textContent=why;n++;res.textContent=`Score : ${score} / ${list.length}`;if(n===list.length)mark(c,key)};d.append(b)});d.append(x);box.append(d)});box.append(res)}
-const TABS=[['Cours',(b,c)=>{b.innerHTML=`<p>${c.intro}</p>`+c.sections.map(([h,x])=>`<div class="card"><h2>${h}</h2>${x}</div>`).join('')+`<div class="card"><h2>À retenir</h2><ul>${c.retenir.map(r=>`<li>${r}</li>`).join('')}</ul></div>`}],
-['Cas BTS',(b,c)=>{const k=c.cas;b.innerHTML=`<h2>${k.org}</h2>${k.svg}`+k.docs.map(([h,x])=>`<div class="card"><h3>${h}</h3>${x}</div>`).join('')+k.q.map(([p,q,r],i)=>`<details class="card"><summary><b>Question ${i+1} (${p} pts)</b> ${q}<br><u>Voir la correction</u></summary><p>${r}</p></details>`).join('')}],
-['QCM',(b,c)=>quiz(b,c,'qcm',c.qcm)],
-['Vrai / Faux',(b,c)=>quiz(b,c,'vf',c.vf.map(([q,v,w])=>[q,['Vrai','Faux'],v?0:1,w]))],
-['Flashcards',(b,c)=>{const seen=new Set;c.cartes.forEach(([r,v],i)=>{const f=el('button','fl',`<b>${r}</b>`);f.onclick=()=>{const on=f.classList.toggle('v');f.innerHTML=on?v:`<b>${r}</b>`;seen.add(i);if(seen.size===c.cartes.length)mark(c,'cartes')};b.append(f)})}]];
-function open(c,t,i){app.style.setProperty('--t',t.couleur);app.innerHTML='';const back=el('button','nav','← Accueil');back.onclick=home;const bar=el('div','tabs'),box=el('div');
-TABS.forEach(([n],j)=>{const b=el('button','tab'+(i===j?' on':''),n);b.onclick=()=>open(c,t,j);bar.append(b)});app.append(back,el('h2','',c.titre),bar,box);TABS[i][1](box,c);scrollTo(0,0)}
-home();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+{t:"1. Prévoir le chiffre d’affaires",svg:"ca",html:"<div class='formule'>Restaurant : CA = couverts × prix moyen<br>Hôtel : CA = chambres vendues × prix moyen</div><ul><li>Facteurs : capacité, positionnement, clientèle, saisonnalité, concurrence, canaux de vente.</li><li>Ventes annexes : boissons, desserts, petit-déjeuner, spa, salles.</li><li>Appuis : benchmarking, capacité maximale, montée en charge progressive.</li></ul><p>Principe de prudence : ne jamais surestimer le démarrage.</p>"},
+{t:"2. Évaluer le coût matières",svg:"mat",html:"<div class='formule'>Ratio matières = coût matières ÷ CA × 100</div><div class='tw'><table><tr><th>Méthode</th><th>Principe</th></tr><tr><td>Fiches techniques</td><td>Coût par plat × ventes prévues : précis</td></tr><tr><td>Ratio moyen</td><td>% du CA du secteur : rapide, approximatif</td></tr></table></div><p>Les achats, les stocks, les pertes et les portions font varier le ratio.</p>"},
+{t:"3. Évaluer le coût du personnel",svg:"per",html:"<div class='formule'>Coût du personnel = salaires bruts + charges patronales + autres charges</div><div class='tw'><table><tr><th>Méthode</th><th>Précision</th></tr><tr><td>Détaillée, poste par poste</td><td>Forte</td></tr><tr><td>Ratio sur le CA (30 à 45 %)</td><td>Première approche</td></tr></table></div><p>Penser à la convention collective HCR, aux extras, à la saisonnalité.</p>"},
+{t:"4. Frais généraux, occupation et résultat",svg:"cr",html:"<ul><li>Frais généraux : assurances, honoraires, publicité, entretien, téléphone…</li><li>Coûts d’occupation : loyers, amortissements, intérêts, taxes locales.</li><li>Amortissement : charge calculée, sans sortie d’argent.</li></ul><div class='formule'>RCAI = résultat d’exploitation + résultat financier</div>"},
+{t:"5. La capacité d’autofinancement",svg:"cr",html:"<div class='formule'>CAF = résultat net + amortissements<br>(forme simplifiée, sans provisions ni cessions)</div><p>Elle mesure les ressources créées par l’activité avant remboursement des emprunts et dividendes. Les banques l’examinent de près.</p>"}],
+retenir:["Le chiffre d’affaires est la base de tout le budget.","Rester prudent sur les premières ventes.","Restaurant : CA = couverts × prix moyen.","Ratio matières = coût matières ÷ CA.","Coût du personnel = bruts + charges patronales + autres charges.","Frais généraux et coûts d’occupation sont des postes distincts.","RCAI = résultat d’exploitation + résultat financier.","CAF = résultat net + amortissements (cas simple)."]},
+cas:{org:"Le Comptoir des Halles, bistrot de 40 places ouvrant en centre-ville, créé par deux associés.",
+docs:[{t:"Document 1 · Activité prévue",html:"<div class='tw'><table><tr><th></th><th>Midi</th><th>Soir</th></tr><tr><td>Couverts/jour</td><td>28</td><td>18</td></tr><tr><td>Panier moyen HT</td><td>24 €</td><td>38 €</td></tr><tr><td>Jours d’ouverture</td><td>300</td><td>300</td></tr></table></div>"},
+{t:"Document 2 · Équipe",html:"Cuisinier 30 000 € brut/an ; commis 22 000 € ; deux serveurs à 21 000 € chacun. Charges patronales : 40 % des salaires bruts."},
+{t:"Document 3 · Autres hypothèses",html:"Ratio matières 30 % du CA. Frais généraux 10 % du CA. Loyer 36 000 €. Amortissements 18 000 €. Intérêts d’emprunt 6 000 €."},
+{t:"Document 4 · Fiscalité",html:"Impôt sur les sociétés au taux de 25 %. Pas de provisions ni de cessions."}],svg:"cas",
+qs:[{q:"Calculez le CA annuel prévisionnel HT.",pts:3,rep:"Midi : 28 × 24 × 300 = 201 600 €. Soir : 18 × 38 × 300 = 205 200 €. CA = 406 800 €."},
+{q:"Calculez le coût matières et le coût du personnel, puis le ratio du personnel.",pts:4,rep:"Matières : 406 800 × 30 % = 122 040 €. Salaires bruts : 30 000 + 22 000 + 42 000 = 94 000 € ; charges 40 % = 37 600 € ; coût = 131 600 €. Ratio : 131 600 ÷ 406 800 ≈ 32,3 %."},
+{q:"Déterminez le résultat d’exploitation.",pts:3,rep:"Frais généraux : 40 680 €. Charges d’exploitation : 122 040 + 131 600 + 40 680 + 36 000 + 18 000 = 348 320 €. Résultat d’exploitation = 406 800 − 348 320 = 58 480 €."},
+{q:"Calculez le RCAI, le résultat net et la CAF.",pts:3,rep:"RCAI = 58 480 − 6 000 = 52 480 €. IS = 13 120 € ; résultat net = 39 360 €. CAF = 39 360 + 18 000 = 57 360 €."}]},
+qcm:[["Pourquoi la prévision des ventes est-elle le point de départ du budget ?",["Elle fixe les amortissements","Elle sert de base au calcul des coûts et du résultat","Elle remplace le plan de financement","Elle est imposée par la convention collective"],1,"Une erreur sur le CA se répercute sur tous les postes suivants."],
+["Un restaurant vend 20 couverts par jour à 25 € en moyenne, 26 jours par mois. CA mensuel ?",["500 €","1 300 €","6 500 €","13 000 €"],3,"20 × 25 = 500 € par jour ; 500 × 26 = 13 000 €."],
+["Comment calcule-t-on le ratio matières ?",["Coût matières ÷ CA × 100","CA ÷ coût matières × 100","Coût matières × CA ÷ 100","(CA − matières) ÷ matières"],0,"Il exprime le coût matières en pourcentage du CA."],
+["Avec un CA de 200 000 € et un ratio matières de 30 %, quel est le coût matières ?",["6 000 €","30 000 €","60 000 €","600 000 €"],2,"200 000 × 30 % = 60 000 €."],
+["Que sont les charges sociales patronales ?",["Des sommes retenues sur le net du salarié","Des cotisations de l’employeur qui s’ajoutent au salaire brut","Des frais généraux","Des charges nulles en HCR"],1,"Elles s’ajoutent au brut dans le coût du personnel."],
+["Quelle méthode d’évaluation du personnel est la plus précise ?",["Ratio sur le CA","Benchmarking","Moyenne du secteur","Méthode détaillée poste par poste"],3,"Elle chiffre chaque poste, ses heures, son salaire et ses charges."],
+["Que caractérise un amortissement ?",["Une charge calculée sans décaissement","Une dépense de trésorerie","Un produit d’exploitation","Un frais général"],0,"Il constate la dépréciation d’un bien sans sortie d’argent."],
+["Comment obtient-on le RCAI ?",["Rés. d’exploitation − rés. financier","Rés. net + impôt + amortissements","Rés. d’exploitation + rés. financier","Rés. exceptionnel + rés. financier"],2,"Le résultat financier, négatif s’il y a des intérêts, s’additionne."],
+["Quelle est la CAF dans sa forme simplifiée ?",["Résultat net − amortissements","Résultat net + amortissements","Résultat d’exploitation + impôt","Résultat net + emprunt"],1,"Les amortissements ne sont pas décaissés : on les ajoute."],
+["Résultat net de 30 000 € et amortissements de 12 000 € : quelle CAF ?",["18 000 €","30 000 €","42 000 €","12 000 €"],2,"30 000 + 12 000 = 42 000 €."]],
+vf:[["Il est prudent de surestimer les ventes pour convaincre la banque.",false,"Faux : il faut rester réaliste, surtout au démarrage."],
+["Une CAF positive et suffisante est nécessaire à la pérennité du projet.",true,"Vrai : elle finance investissements et remboursements."],
+["Les amortissements correspondent à une sortie d’argent.",false,"Faux : c’est une charge calculée, non décaissée."],
+["Un ratio moyen du secteur peut varier selon le positionnement de l’établissement.",true,"Vrai : haut de gamme ou rapide, le ratio diffère."],
+["Les intérêts d’emprunt entrent dans le résultat d’exploitation.",false,"Faux : ils relèvent du résultat financier."]],
+fc:[["Benchmarking","Comparaison avec des entreprises semblables pour estimer ventes ou ratios."],["Fiche technique","Recette chiffrée donnant le coût matières d’un plat."],["Ratio matières","Part du CA absorbée par le coût des matières."],["Charges patronales","Cotisations payées par l’employeur en plus du brut."],["Frais généraux","Charges externes de fonctionnement hors matières et personnel."],["Coûts d’occupation","Dépenses liées aux locaux : loyers, amortissements, intérêts."],["Résultat d’exploitation","Produits d’exploitation moins charges d’exploitation."],["CAF","Ressource générée par l’activité : résultat net + amortissements."]]}]};
+</script>
+<script>
+const K="revi-budget-v1";let S;try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){S={}}
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),A=$("#app");let cur=null,tab="cours";
+const TABS=[["cours","Cours"],["cas","Cas BTS"],["qcm","QCM"],["vf","Vrai / Faux"],["fc","Flashcards"]];
+const dn=id=>{const d=S[id]||{};return +!!d.qcm+ +!!d.vf+ +!!d.fc};
+function home(){cur=null;const tot=APP.chapitres.length,ok=APP.chapitres.filter(c=>dn(c.id)==3).length;
+A.innerHTML=`<h1>${APP.nom}</h1><p class="sub">${APP.matiere} · ${APP.niveau}</p><div class="bar"><i style="width:${ok/tot*100}%"></i></div><p class="sub">${ok} chapitre(s) validé(s) sur ${tot}</p>`+
+APP.themes.map(t=>`<h2 style="color:${t.couleur}">${t.nom}</h2>`+APP.chapitres.filter(c=>c.theme==t.id).map(c=>`<div class="card" style="border-color:${t.couleur}"><b>Chapitre ${c.num}</b><br>${c.titre}<br><span class="${dn(c.id)==3?'done':''}">${dn(c.id)==3?'✔ Validé':dn(c.id)+'/3 activités'}</span><button class="nav" data-go="${c.id}">Ouvrir</button></div>`).join("")).join("")+
+`<div class="inst"><b>Installer l’appli</b><br>Android : menu ⋮ de Chrome, puis « Installer l’application ».<br>iPhone : dans Safari, bouton Partager, puis « Sur l’écran d’accueil ».</div>`}
+function chap(){const c=APP.chapitres.find(x=>x.id==cur),t=APP.themes.find(x=>x.id==c.theme);document.documentElement.style.setProperty("--th",t.couleur);
+A.innerHTML=`<button class="nav" data-home="1">← Accueil</button><h1>Ch. ${c.num} · ${c.titre}</h1><div class="tabs">${TABS.map(([k,l])=>`<button class="nav ${k==tab?'on':''}" data-tab="${k}">${l}</button>`).join("")}</div><div id="body">${VIEW[tab](c)}</div>`}
+const li=a=>"<ul>"+a.map(x=>`<li>${x}</li>`).join("")+"</ul>";
+const VIEW={
+cours:c=>`<p>${c.cours.intro}</p>`+c.cours.sections.map(s=>`<div class="card"><h2>${s.t}</h2>${IL[s.svg]||""}${s.html}</div>`).join("")+`<div class="ret"><b>À retenir</b>${li(c.cours.retenir)}</div>`,
+cas:c=>`<div class="card"><b>Organisation :</b> ${c.cas.org}</div>${IL[c.cas.svg]||""}`+c.cas.docs.map(d=>`<div class="card"><h3>${d.t}</h3>${d.html}</div>`).join("")+c.cas.qs.map((q,i)=>`<div class="card"><b>Question ${i+1} (${q.pts} pts)</b><br>${q.q}<br><button class="tg" data-tg="1">Voir la correction</button><div class="rep">${q.rep}</div></div>`).join(""),
+qcm:c=>quiz(c.qcm.map(q=>({q:q[0],o:q[1],c:q[2],e:q[3]})),"qcm"),
+vf:c=>quiz(c.vf.map(q=>({q:q[0],o:["Vrai","Faux"],c:q[1]?0:1,e:q[2]})),"vf"),
+fc:c=>`<p class="sub">Touchez une carte pour la retourner.</p><div id="fcs" data-n="${c.fc.length}">`+c.fc.map(f=>`<div class="fcard" data-f="${f[0]}|${f[1]}" data-front="${f[0]}" data-back="${f[1]}"><b>${f[0]}</b></div>`).join("")+`</div>`};
+function quiz(qs,kind){return `<div class="quiz" data-kind="${kind}" data-n="${qs.length}">`+qs.map((q,i)=>`<div class="q" data-c="${q.c}"><b>${i+1}. ${q.q}</b>`+q.o.map((o,j)=>`<button class="ans" data-i="${j}">${o}</button>`).join("")+`<div class="ex">${q.e}</div></div>`).join("")+`<div class="card" id="sc" style="display:none"></div></div>`}
+function mark(k){S[cur]=S[cur]||{};S[cur][k]=1;sv()}
+document.addEventListener("click",e=>{const b=e.target.closest("button,.fcard");if(!b)return;
+if(b.dataset.go){cur=b.dataset.go;tab="cours";chap();scrollTo(0,0)}
+else if(b.dataset.home)home();
+else if(b.dataset.tab){tab=b.dataset.tab;chap()}
+else if(b.dataset.tg){b.nextElementSibling.classList.toggle("on")}
+else if(b.classList.contains("ans")){const blk=b.closest(".q");if(blk.dataset.done)return;blk.dataset.done="1";
+const bs=blk.querySelectorAll(".ans"),c=+blk.dataset.c,i=+b.dataset.i;bs[c].classList.add("ok");blk.dataset.ok=i===c?"1":"0";if(i!==c)b.classList.add("ko");
+const qz=blk.closest(".quiz"),n=+qz.dataset.n,d=qz.querySelectorAll(".q[data-done]").length;
+if(d==n){const s=qz.querySelectorAll('.q[data-ok="1"]').length,sc=qz.querySelector("#sc");sc.style.display="block";sc.innerHTML=`<b>Score : ${s} / ${n}</b>`;mark(qz.dataset.kind)}}
+else if(b.classList.contains("fcard")){const f=b.classList.toggle("flip");b.innerHTML=`<b>${f?b.dataset.back:b.dataset.front}</b>`;b.dataset.seen="1";const w=b.parentElement;
+if(w.querySelectorAll("[data-seen]").length==+w.dataset.n)mark("fc")}});
+home();if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
