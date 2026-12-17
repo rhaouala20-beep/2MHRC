@@ -1,0 +1,69 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Révi’Fonds · EPEH BTS MHR</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f6e7a"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf6ea;color:#243033;font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 14px 30px}
+h1{margin:0;color:#0f6e7a}h2{font-size:1.2rem;color:var(--t,#0f6e7a)}h3{font-size:1.05rem;margin:.2em 0}
+.card{background:#fff;border-radius:16px;padding:14px;margin:12px 0;border-top:5px solid var(--t,#e8741e)}
+button{font:inherit;border:2px solid #d9cfba;background:#fff;color:inherit;border-radius:12px;padding:12px;min-height:48px;cursor:pointer}
+.nav,.tab,.go{border-color:var(--t,#0f6e7a)}.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0}.tab{flex:none}.tab.on{background:var(--t,#0f6e7a);color:#fff}
+.rep{display:block;width:100%;text-align:left;margin:7px 0}.rep.ok{background:#2f9e44;border-color:#2f9e44;color:#fff}.rep.ko{background:#d62828;border-color:#d62828;color:#fff}
+.go{display:block;width:100%;text-align:left}progress{width:100%;height:14px;accent-color:#e8741e}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{border:1px solid #d9cfba;padding:5px;text-align:left}
+.f{border:2px solid #e8741e;border-radius:12px;padding:10px;text-align:center;font-weight:700;background:#fff5e9}
+svg{display:block;width:100%;height:auto;margin:8px 0}.fl{display:block;width:100%;min-height:110px;margin:8px 0}.fl.v{background:#0f6e7a;color:#fff}footer{text-align:center;font-size:.8rem;padding:16px}
+</style></head><body><main id="app"></main><footer>Révisions BTS · DUMAS · ILLKIRCH</footer>
+<script>
+const T=r=>'<div class="tw"><table>'+r.map((l,i)=>'<tr>'+l.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')+'</table></div>';
+const S=(h,b,l)=>`<svg viewBox="0 0 320 ${h}" role="img" aria-label="${l}" font-size="13" text-anchor="middle" font-family="sans-serif">${b}</svg>`;
+const R=(x,y,w,h,c,t,f='#fff')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${c}"/><text x="${x+w/2}" y="${y+h/2+5}" fill="${f}">${t}</text>`;
+const org=(top,k)=>S(60+k.length*38,R(60,4,200,34,'#0f6e7a',top)+`<path d="M80 38V${73+(k.length-1)*38}" stroke="#0f6e7a" stroke-width="3"/>`+k.map((t,i)=>`<path d="M80 ${73+i*38}h20" stroke="#0f6e7a" stroke-width="3"/>`+R(100,57+i*38,200,32,'#e8741e',t,'#243033')).join(''),top);
+const bars=d=>{const m=Math.max(...d.map(x=>x[1]));return S(170,d.map(([n,v],i)=>{const x=20+i*100,h=v/m*115;return R(x,140-h,80,h,i%2?'#e8741e':'#0f6e7a','')+`<text x="${x+40}" y="${134-h}">${v.toLocaleString('fr-FR')} €</text><text x="${x+40}" y="160">${n}</text>`}).join(''),'Comparaison de montants')};
+
+const THEMES=[{nom:'La reprise d’entreprise',couleur:'#0f6e7a',chapitres:[{
+id:'c3',titre:'Évaluer le fonds de commerce',
+intro:'Avant de reprendre un hôtel, un bar ou un restaurant, il faut savoir précisément ce que l’on achète. Il faut aussi vérifier que le prix demandé est cohérent. Pour cela, on croise plusieurs méthodes d’évaluation.',
+sections:[
+['Trois notions à distinguer',org('Fonds de commerce',['Éléments corporels','Fonds commercial','dont droit au bail'])+T([['Notion','Ce que c’est'],['Fonds de commerce','Ensemble de biens corporels et incorporels réunis pour exploiter une clientèle (universalité de fait)'],['Fonds commercial','Partie incorporelle du fonds qui attire et retient la clientèle'],['Droit au bail','Droit de rester dans les locaux loués et d’obtenir le renouvellement du bail ; il prend de la valeur si le loyer est avantageux ou l’emplacement recherché']])],
+['Ce que l’on achète',org('Le repreneur acquiert',['Clientèle, enseigne, nom','Bail, licences, marques','Matériel, mobilier, stocks'])+T([['Compris','Non compris'],['Éléments incorporels et corporels d’exploitation','Murs, créances, dettes']])+'<p><b>Salariés :</b> les contrats de travail ne sont pas des éléments du fonds, mais ils sont <b>transférés automatiquement</b> au repreneur (art. L1224-1 du Code du travail).</p>'],
+['Les méthodes d’évaluation',S(70,R(4,15,92,40,'#0f6e7a','CA')+R(114,15,92,40,'#e8741e','EBE','#243033')+R(224,15,92,40,'#0f6e7a','Actif net'),'Trois méthodes')+'<p class="f">Valeur = CA annuel moyen TTC × coefficient</p><p class="f">Valeur = EBE × coefficient (souvent 3 à 6)</p><p class="f">EBE = CA HT − achats consommés − charges externes − impôts et taxes − charges de personnel</p><p class="f">Valeur = actif net comptable corrigé + goodwill</p>'+T([['Barème indicatif','% du CA TTC'],['Hôtel','80 à 150 %'],['Restaurant traditionnel','50 à 100 %'],['Bar-brasserie','80 à 120 %']])+T([['Méthode','Atout','Limite'],['Barème sur CA','Simple, répandue','Ignore charges, rentabilité, état du matériel'],['EBE','Mesure la rentabilité','Coefficient à justifier'],['Actif net corrigé','Part du patrimoine réel','Technique à mettre en œuvre']])]],
+retenir:['Les murs ne font pas partie du fonds.','Le fonds commercial est une composante du fonds de commerce.','Le barème sur CA donne un simple ordre de grandeur.','L’EBE mesure la performance avant amortissements, charges financières et impôt sur les bénéfices.','On croise les méthodes, on analyse le qualitatif, puis on négocie.'],
+cas:{org:'La brasserie « Le Quai des Épices » (cas fictif)',
+docs:[['Document 1 : le projet','<p>Mme Roy veut reprendre cette brasserie située près d’une gare. Le bail a un loyer modéré, la clientèle est fidèle, mais la cuisine devra être rénovée. Le vendeur demande 520 000 €. Barème retenu : 90 % du CA TTC moyen. Coefficient d’EBE : 5.</p>'],['Document 2 : données chiffrées',T([['Élément','Montant'],['CA TTC N-2','540 000 €'],['CA TTC N-1','560 000 €'],['CA TTC N','580 000 €'],['CA HT N','500 000 €'],['Achats consommés N','150 000 €'],['Charges externes N','80 000 €'],['Impôts et taxes N','10 000 €'],['Charges de personnel N','185 000 €']])]],
+svg:bars([['Barème',504000],['EBE × 5',375000],['Prix demandé',520000]]),
+q:[[2,'Évaluez le fonds par la méthode du barème.','CA TTC moyen = (540 000 + 560 000 + 580 000) / 3 = 560 000 €. Valeur = 560 000 × 90 % = 504 000 €.'],[3,'Calculez l’EBE de N, puis la valeur du fonds par l’EBE.','EBE = 500 000 − 150 000 − 80 000 − 10 000 − 185 000 = 75 000 €. Valeur = 75 000 × 5 = 375 000 €.'],[4,'Conseillez Mme Roy sur le prix demandé.','Les 520 000 € dépassent le barème (écart de 16 000 €) et surtout la valeur par la rentabilité (écart de 145 000 €). La moyenne des deux méthodes est de 439 500 €. L’emplacement, le loyer et la clientèle sont des atouts ; les travaux de cuisine justifient une baisse. Il est conseillé de négocier autour de 440 000 € au plus et de vérifier la capacité de remboursement.']]},
+qcm:[
+['Quel bien ne fait pas partie du fonds de commerce ?',['L’immeuble','L’enseigne','Le mobilier','La licence'],0,'Les murs relèvent de l’immobilier, distinct du fonds.'],
+['Le fonds commercial désigne surtout :',['les stocks','des éléments incorporels','les dettes','les murs'],1,'Il regroupe ce qui, sans être matériel, attire la clientèle.'],
+['Le droit au bail prend de la valeur quand :',['le loyer dépasse le marché','le local est vétuste','le loyer est inférieur au marché','le stock augmente'],2,'Un loyer avantageux est recherché par un repreneur.'],
+['La méthode des barèmes applique un coefficient :',['au résultat net','au capital','à la trésorerie','au chiffre d’affaires'],3,'Le barème porte sur le CA, généralement TTC.'],
+['L’EBE est calculé avant :',['les achats','les amortissements','les salaires','les charges externes'],1,'Les amortissements sont déduits après l’EBE.'],
+['Le goodwill correspond à :',['une dette fiscale','la valeur du stock','un supplément lié à la clientèle, la notoriété, l’emplacement','un loyer d’avance'],2,'C’est la survaleur acceptée au-delà de la valeur des biens.']],
+vf:[['Le fonds de commerce comprend toujours les murs.',false,'Les murs n’en font pas partie.'],['La clientèle est un élément essentiel du fonds.',true,'Sans clientèle, il n’y a pas de fonds.'],['Le repreneur reprend automatiquement les créances et les dettes du vendeur.',false,'En principe, elles restent au vendeur.'],['La méthode de l’EBE tient compte de la rentabilité.',true,'L’EBE mesure la performance de l’exploitation.'],['Une seule méthode suffit pour fixer le prix.',false,'Il faut croiser les approches.']],
+cartes:[['Fonds de commerce','Ensemble de biens corporels et incorporels servant à exploiter une clientèle'],['Achalandage','Clientèle de passage attirée par l’emplacement'],['Droit au bail','Droit d’occuper le local loué et d’obtenir le renouvellement'],['EBE','Ressource dégagée par l’exploitation, avant amortissements, charges financières et impôt sur les bénéfices'],['Goodwill','Survaleur payée au-delà de la valeur des biens'],['Barème','Coefficient appliqué au CA selon l’activité']]
+}]}];
+
+const app=document.getElementById('app');let P={};try{P=JSON.parse(localStorage.getItem('revi')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('revi',JSON.stringify(P))}catch(e){}};
+const done=c=>{const p=P[c.id]||{};return !!(p.qcm&&p.vf&&p.cartes)};
+const mark=(c,k)=>{(P[c.id]=P[c.id]||{})[k]=1;save()};
+const el=(tag,cls,html)=>{const e=document.createElement(tag);e.className=cls||'';e.innerHTML=html||'';return e};
+function home(){app.style.setProperty('--t','#0f6e7a');const all=THEMES.flatMap(t=>t.chapitres),n=all.filter(done).length;
+app.innerHTML=`<h1>EPEH</h1><p>BTS MHR 2ᵉ année</p><progress max="${all.length}" value="${n}"></progress><p>${n} chapitre(s) validé(s) sur ${all.length}</p>`;
+THEMES.forEach(t=>{const s=el('section','',`<h2 style="color:${t.couleur}">${t.nom}</h2>`);t.chapitres.forEach(c=>{const b=el('button','go',`<h3>${c.titre}</h3>${done(c)?'✅ Validé':'À réviser'}`);b.style.borderColor=t.couleur;b.onclick=()=>open(c,t,0);s.append(b)});app.append(s)});
+app.append(el('div','card','<h3>Installer l’appli</h3><p><b>Android (Chrome) :</b> menu ⋮ puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</p><p><b>iPhone (Safari) :</b> bouton Partager puis « Sur l’écran d’accueil ».</p>'))}
+function quiz(box,c,key,list){let n=0,score=0;const res=el('p','f score',`Score : 0 / ${list.length}`);
+list.forEach(([q,opts,good,why],i)=>{const d=el('div','card q',`<h3>${i+1}. ${q}</h3>`),x=el('p');
+opts.forEach((o,j)=>{const b=el('button','rep',o);b.onclick=()=>{const block=b.closest('.q'),all=block.querySelectorAll('.rep');if(block.dataset.fait)return;block.dataset.fait=1;
+if(j===good){b.classList.add('ok');score++}else{b.classList.add('ko');all[good].classList.add('ok')}
+x.textContent=why;n++;res.textContent=`Score : ${score} / ${list.length}`;if(n===list.length)mark(c,key)};d.append(b)});d.append(x);box.append(d)});box.append(res)}
+const TABS=[['Cours',(b,c)=>{b.innerHTML=`<p>${c.intro}</p>`+c.sections.map(([h,x])=>`<div class="card"><h2>${h}</h2>${x}</div>`).join('')+`<div class="card"><h2>À retenir</h2><ul>${c.retenir.map(r=>`<li>${r}</li>`).join('')}</ul></div>`}],
+['Cas BTS',(b,c)=>{const k=c.cas;b.innerHTML=`<h2>${k.org}</h2>${k.svg}`+k.docs.map(([h,x])=>`<div class="card"><h3>${h}</h3>${x}</div>`).join('')+k.q.map(([p,q,r],i)=>`<details class="card"><summary><b>Question ${i+1} (${p} pts)</b> ${q}<br><u>Voir la correction</u></summary><p>${r}</p></details>`).join('')}],
+['QCM',(b,c)=>quiz(b,c,'qcm',c.qcm)],
+['Vrai / Faux',(b,c)=>quiz(b,c,'vf',c.vf.map(([q,v,w])=>[q,['Vrai','Faux'],v?0:1,w]))],
+['Flashcards',(b,c)=>{const seen=new Set;c.cartes.forEach(([r,v],i)=>{const f=el('button','fl',`<b>${r}</b>`);f.onclick=()=>{const on=f.classList.toggle('v');f.innerHTML=on?v:`<b>${r}</b>`;seen.add(i);if(seen.size===c.cartes.length)mark(c,'cartes')};b.append(f)})}]];
+function open(c,t,i){app.style.setProperty('--t',t.couleur);app.innerHTML='';const back=el('button','nav','← Accueil');back.onclick=home;const bar=el('div','tabs'),box=el('div');
+TABS.forEach(([n],j)=>{const b=el('button','tab'+(i===j?' on':''),n);b.onclick=()=>open(c,t,j);bar.append(b)});app.append(back,el('h2','',c.titre),bar,box);TABS[i][1](box,c);scrollTo(0,0)}
+home();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
