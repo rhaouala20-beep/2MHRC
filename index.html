@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Révi'Projet · EPEH BTS MHR 2</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f6e78"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Révi'EPEH · EPEH BTS MHR 2</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f6e78"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fbf7ec;color:#22343a;font:16px/1.55 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 main{max-width:640px;margin:auto;padding:12px;overflow-wrap:break-word}h1{color:#0f6e78;margin:6px 0}h2,h3{line-height:1.25}
@@ -20,6 +20,12 @@ const T=(x,y,t,c='#22343a',s=13)=>`<text x="${x}" y="${y}" text-anchor="middle" 
 const R=(x,y,w,h,f,a,b)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${f}"/>`+T(x+w/2,y+h/2+(b?-3:5),a,'#fff')+(b?T(x+w/2,y+h/2+14,b,'#fff',12):'');
 const S=(label,c)=>`<svg viewBox="0 0 320 170" role="img" aria-label="${label}">${c}</svg>`;
 const sv={
+cycle:S('Cycle : achats, stockage, production, vente, créance, encaissement',[['Achats',8,20,B],['Stockage',113,20,B],['Production',218,20,B],['Vente',218,105,O],['Créance',113,105,O],['Encaissement',8,105,V]].map(a=>R(a[1],a[2],94,45,a[3],a[0])).join('')+T(107,48,'→')+T(212,48,'→')+T(265,90,'↓')+T(212,133,'←')+T(107,133,'←')+T(55,90,'↑')),
+bilan:S('Bilan fonctionnel',T(85,14,'EMPLOIS')+T(235,14,'RESSOURCES')+R(15,22,140,68,B,'Emplois stables')+R(165,22,140,88,V,'Ressources stables')+R(15,93,140,45,O,'Actif circulant')+R(165,113,140,35,'#b5651d','Dettes d’expl.')+R(15,141,140,26,'#6b7c80','Trésorerie active')+R(165,151,140,18,'#6b7c80','Trés. passive')),
+treso:S('FRNG moins BFR égale trésorerie nette',R(10,30,90,110,B,'FRNG','45 000')+T(110,90,'−')+R(120,58,80,82,O,'BFR','33 200')+T(212,90,'=')+R(225,112,85,28,V,'TN 11 800')),
+levier:S('Trois leviers : stocks en baisse, clients en baisse, fournisseurs en hausse',R(10,35,95,100,B,'Stocks ↓','moins de jours')+R(113,35,95,100,O,'Clients ↓','encaisser tôt')+R(216,35,95,100,V,'Fourniss. ↑','payer plus tard')+T(160,160,'→ le BFR diminue')),
+ratio:S('Exemple chiffré : stocks plus créances moins dettes',[['Stocks',3333,B],['Créances',33000,O],['Dettes fourn.',16500,V],['BFR',19833,'#b5651d']].map((a,i)=>{const h=a[1]/300,x=12+i*78;return `<rect x="${x}" y="${138-h}" width="62" height="${h}" rx="5" fill="${a[2]}"/>`+T(x+31,132-h,a[1].toLocaleString('fr-FR'))+T(x+31,157,a[0],'#22343a',11)}).join('')),
+auberge:S('Auberge à colombages',`<path d="M60 75L160 15L260 75Z" fill="${O}"/><rect x="80" y="75" width="160" height="80" fill="#fff1e0" stroke="${B}" stroke-width="4"/><path d="M80 115H240M120 75V155M200 75V155M80 75L120 115M240 75L200 115" stroke="${B}" stroke-width="4"/><rect x="145" y="120" width="30" height="35" fill="${B}"/>`+T(160,100,'AUBERGE',B)),
 epreuve:S('Dossier, exposé puis entretien',R(10,40,90,90,B,'Dossier','20 p. maxi')+R(115,40,90,90,O,'Exposé','20 min maxi')+R(220,40,90,90,M,'Entretien','40 min maxi')+T(107,90,'→')+T(212,90,'→')),
 cible:S('Cible au centre de la zone de chalandise',[[75,'#dcecec'],[52,'#9fcaca'],[30,O]].map(([r,f])=>`<circle cx="90" cy="85" r="${r}" fill="${f}"/>`).join('')+T(90,90,'Cible','#fff')+T(240,45,'Zone de chalandise')+T(240,90,'Concurrents')+T(240,135,'Persona')),
 equipe:S('Organigramme d’une petite équipe',`<path d="M160 45V75M60 100V75H260V100M160 75V100" stroke="${B}" stroke-width="3" fill="none"/>`+R(110,10,100,38,B,'Direction')+R(15,100,90,45,O,'Cuisine')+R(115,100,90,45,O,'Salle')+R(215,100,90,45,O,'Accueil')),
@@ -31,6 +37,51 @@ const f=x=>`<div class="f">${x}</div>`, ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).j
 const eur=x=>Math.round(x).toLocaleString('fr-FR')+' €';
 // ---------- Données : ajouter un chapitre = ajouter un objet ----------
 const CHAPITRES=[{
+id:'bfr',num:11,theme:'Gestion financière prévisionnelle',couleur:'#0f6e78',titre:'Déterminer le BFR prévisionnel',
+intro:'Un hôtel ou un restaurant dépense souvent avant d’encaisser. Il achète des denrées, des boissons et des produits d’accueil. Il les garde en stock puis les transforme en prestations. Certains clients, comme les agences ou les entreprises, paient plus tard. De leur côté, les fournisseurs accordent aussi un délai. Le décalage entre ces flux crée un besoin d’argent : le besoin en fonds de roulement (BFR). La saisonnalité peut l’accentuer. Le prévoir évite les tensions de trésorerie. C’est un élément indispensable du plan d’affaires. Vous allez apprendre à le calculer, l’interpréter et le réduire.',
+sections:[
+{t:'1. Le cycle d’exploitation',img:'cycle',h:'<p>C’est la suite des opérations courantes, depuis l’achat jusqu’à l’argent reçu du client. Il se répète en continu.</p>'+tb(['Étape','En hôtellerie-restauration','Effet'],[['Stock','cave, réserve, linge','besoin'],['Créance client','facture à une agence (T.O.)','besoin'],['Dette fournisseur','facture du grossiste à payer','ressource']])},
+{t:'2. Le bilan fonctionnel',img:'bilan',h:'<p>Le bilan comptable montre le patrimoine à une date. Le bilan fonctionnel reclasse ses postes selon leur rôle : investissement, financement, exploitation.</p>'+tb(['Vocabulaire','Contenu'],[['Emplois stables','immobilisations'],['Ressources stables','capitaux propres, amortissements, provisions, dettes financières à moyen et long terme'],['Actif circulant d’exploitation','stocks, créances clients, charges constatées d’avance'],['Dettes d’exploitation','fournisseurs, dettes fiscales et sociales, produits constatés d’avance']])+f('BFR d’exploitation = actif circulant d’exploitation − dettes d’exploitation')+'<p><b>BFR &gt; 0</b> : besoin à financer. <b>BFR &lt; 0</b> : l’activité dégage une ressource (clients au comptant, fournisseurs payés plus tard).</p>'},
+{t:'3. FRNG et trésorerie nette',img:'treso',h:f('FRNG = ressources stables − emplois stables')+f('TN = FRNG − BFR')+f('Vérification : TN = trésorerie active − trésorerie passive')+tb(['Signe','FRNG','Trésorerie nette'],[['Positif','excédent stable disponible pour le BFR','placement possible'],['Négatif','des immobilisations financées à court terme : risque','découvert ou crédit de trésorerie']])},
+{t:'4. Les leviers d’optimisation',img:'levier',h:tb(['Levier','Actions','Point de vigilance'],[['Stocks','juste-à-temps, rotation, suivi des invendus','rupture'],['Clients','acomptes, relances, délais courts, affacturage','coût, relation client'],['Fournisseurs','négocier un délai, commandes fermes','plafonds légaux']])+'<p><b>Affacturage</b> : un organisme (factor) avance le montant des créances contre rémunération.</p>'},
+{t:'5. Ratios et BFR prévisionnel',img:'ratio',h:'<p>Les ratios s’expriment en jours, sur une année de 360 jours.</p>'+f('Stock moyen = (stock initial + stock final) ÷ 2')+f('Durée de stockage = stock moyen ÷ achats HT × 360<br>(produits finis : ÷ coût de production)')+f('Délai clients = (créances + effets à recevoir) TTC ÷ CA TTC × 360')+f('Délai fournisseurs = dettes fournisseurs TTC ÷ achats et charges externes TTC × 360')+'<p><b>Pour prévoir, on inverse les ratios :</b></p>'+f('Stock = achats HT × jours ÷ 360<br>Créances = CA TTC × jours ÷ 360<br>Dettes fourn. = achats TTC × jours ÷ 360<br>BFR = stocks + créances − dettes fourn.')+'<p>Stocks en HT, créances et dettes en TTC. Exemple (TVA simplifiée à 10 %) : CA 360 000 € HT, achats 120 000 € HT, stock 10 j, clients 30 j, fournisseurs 45 j : 3 333 + 33 000 − 16 500 = <b>19 833 €</b>. Attention : 45 jours serait illégal pour des denrées périssables.</p>',calc:{titre:'Calculette BFR',champs:['CA TTC (€)','Achats HT (€)','Achats TTC (€)','Stockage (jours)','Délai clients (jours)','Délai fournisseurs (jours)'],f:([ca,ht,ttc,js,jc,jf])=>{const s=ht*js/360,cr=ca*jc/360,df=ttc*jf/360;return`Stocks ${eur(s)}<br>Créances ${eur(cr)}<br>Dettes fournisseurs ${eur(df)}<br>BFR ${eur(s+cr-df)}`}}}],
+retenir:['Le BFR naît du décalage entre décaissements et encaissements.','BFR = stocks + créances − dettes d’exploitation.','Stocks en HT ; créances et dettes fournisseurs en TTC.','FRNG = ressources stables − emplois stables.','TN = FRNG − BFR.','Un BFR négatif est une ressource.','Réduire stocks et créances ou allonger le crédit fournisseur diminue le BFR.','La saisonnalité impose de surveiller le BFR toute l’année.'],
+cas:{org:'L’Auberge des Trois Cigognes (entreprise fictive)',img:'auberge',docs:[
+['Présentation','<p>Hôtel-restaurant alsacien de 18 chambres. Forte activité l’été et en décembre. La gérante, Mme Weber, prépare l’année N+1. Elle accueille de plus en plus de groupes envoyés par des autocaristes, facturés après le séjour.</p>'],
+['Prévisions N+1',tb(['Élément','Montant ou durée'],[['CA HT','720 000 €'],['Achats HT','216 000 €'],['TVA (taux unique simplifié)','10 %'],['Stockage','15 jours d’achats HT'],['Délai clients moyen','20 jours de CA TTC'],['Délai fournisseurs','30 jours d’achats TTC']])],
+['Financement prévu',tb(['Poste','Montant'],[['Emplois stables','400 000 €'],['Ressources stables','445 000 €']])],
+['Note du chef','<p>« La réserve est pleine : certains produits secs attendent plusieurs semaines. Des commandes plus fréquentes permettraient de descendre à 12 jours de stock. »</p>'],
+['Note de la réception','<p>« Avec un acompte à la réservation des groupes et une relance systématique, le délai clients moyen pourrait tomber à 12 jours. »</p>']],
+questions:[
+['Citez deux sources de besoin et une source de ressource dans le cycle d’exploitation de l’auberge.',2,'Besoins : les stocks et les créances sur les autocaristes. Ressource : le crédit accordé par les fournisseurs.'],
+['Calculez les stocks, les créances clients et les dettes fournisseurs prévisionnels.',4,'CA TTC = 720 000 × 1,10 = 792 000 €. Achats TTC = 216 000 × 1,10 = 237 600 €.<br>Stocks = 216 000 × 15 ÷ 360 = <b>9 000 €</b>.<br>Créances = 792 000 × 20 ÷ 360 = <b>44 000 €</b>.<br>Dettes fournisseurs = 237 600 × 30 ÷ 360 = <b>19 800 €</b>.'],
+['Calculez le BFR prévisionnel et interprétez-le (autres dettes d’exploitation négligées).',3,'BFR = 9 000 + 44 000 − 19 800 = <b>33 200 €</b>. Positif : l’auberge doit financer ce décalage.'],
+['Calculez le FRNG et la trésorerie nette, puis vérifiez l’équilibre du bilan.',3,'FRNG = 445 000 − 400 000 = <b>45 000 €</b>. TN = 45 000 − 33 200 = <b>11 800 €</b>.<br>Actif : 400 000 + 9 000 + 44 000 + 11 800 = 464 800 €. Passif : 445 000 + 19 800 = 464 800 €.'],
+['Mesurez l’effet des deux propositions sur le BFR et la trésorerie. Indiquez une limite.',3,'Stocks = 216 000 × 12 ÷ 360 = 7 200 €. Créances = 792 000 × 12 ÷ 360 = 26 400 €.<br>BFR = 7 200 + 26 400 − 19 800 = <b>13 800 €</b>, soit 19 400 € de moins. TN = 45 000 − 13 800 = <b>31 200 €</b>.<br>Limites : risque de rupture, ou refus de l’acompte par certains clients.']]},
+qcm:[ // [question, 4 propositions, index juste, explication]
+['Que désigne le cycle d’exploitation ?',['Le remboursement des emprunts','L’achat des immobilisations','Les opérations courantes, de l’achat à l’encaissement','La répartition du bénéfice'],2,'Il regroupe les opérations répétées de l’activité courante.'],
+['Quel poste est une dette d’exploitation ?',['Dette fournisseur','Emprunt à 7 ans','Stock de vins','Créance client'],0,'La dette fournisseur vient de l’activité courante.'],
+['Comment calcule-t-on le FRNG ?',['Actif circulant − stocks','Trésorerie active − BFR','CA − achats','Ressources stables − emplois stables'],3,'Le FRNG est l’excédent des ressources stables.'],
+['FRNG 30 000 € et BFR 42 000 € : la trésorerie nette vaut…',['72 000 €','−12 000 €','12 000 €','−72 000 €'],1,'30 000 − 42 000 = −12 000 €.'],
+['Achats 90 000 € HT, stockage 20 jours : le stock prévu vaut…',['5 000 €','4 500 €','1 800 €','18 000 €'],0,'90 000 × 20 ÷ 360 = 5 000 €.'],
+['Au dénominateur du délai clients, on place…',['le résultat','les achats HT','le CA TTC','le capital'],2,'Créances TTC et CA TTC : les deux termes sont homogènes.'],
+['Quelle action diminue le BFR ?',['Stocker davantage','Exiger des acomptes','Payer les fournisseurs plus tôt','Accorder 60 jours aux clients'],1,'L’acompte avance l’encaissement.'],
+['Un BFR négatif signifie que…',['l’entreprise fait des pertes','le bilan est faux','le FRNG est négatif','l’exploitation dégage une ressource'],3,'Les dettes d’exploitation dépassent l’actif circulant d’exploitation.'],
+['Qu’est-ce que l’affacturage ?',['Un emprunt immobilier','Un inventaire','La cession de créances à un organisme contre paiement anticipé','Une remise fournisseur'],2,'Le factor avance les fonds et se rémunère.'],
+['Stock initial 4 000 €, final 6 000 € : le stock moyen vaut…',['10 000 €','5 000 €','2 000 €','1 000 €'],1,'(4 000 + 6 000) ÷ 2 = 5 000 €.']],
+vf:[ // [affirmation, vrai ?, correction]
+['Le BFR résulte d’un décalage entre paiements et encaissements.',true,'C’est sa définition.'],
+['Les immobilisations font partie de l’actif circulant.',false,'Ce sont des emplois stables.'],
+['TN = FRNG − BFR.',true,'Relation d’équilibre fonctionnel.'],
+['Les stocks prévisionnels se calculent sur les achats TTC.',false,'On utilise les achats HT.'],
+['Les amortissements figurent dans les ressources stables du bilan fonctionnel.',true,'Ils y sont reclassés avec les provisions.'],
+['Allonger le délai accordé aux clients réduit le BFR.',false,'Les créances augmentent, donc le BFR aussi.'],
+['Un FRNG négatif est rassurant.',false,'Des immobilisations sont financées à court terme.'],
+['Une dette fournisseur est une ressource temporaire.',true,'Le paiement est différé.'],
+['Une trésorerie nette négative peut traduire un recours au découvert.',true,'Le FRNG ne couvre pas tout le BFR.'],
+['Un fournisseur de denrées périssables peut librement accorder 90 jours.',false,'La loi fixe des plafonds bien plus courts.']],
+cartes:[['BFR','Argent nécessaire pour couvrir le décalage du cycle d’exploitation.'],['FRNG','Ressources stables moins emplois stables.'],['Trésorerie nette','Trésorerie active moins trésorerie passive, ou FRNG − BFR.'],['Cycle d’exploitation','Opérations courantes allant de l’achat à l’encaissement.'],['Créance client','Somme qu’un client doit encore à l’entreprise.'],['Dette fournisseur','Somme que l’entreprise doit encore à un fournisseur.'],['Rotation des stocks','Vitesse de renouvellement du stock, mesurée par sa durée en jours.'],['Affacturage','Cession de créances à un factor qui avance les fonds contre rémunération.']]
+},{
 id:'projet',num:1,theme:'Projet d’entrepreneuriat',couleur:'#8a3f6b',titre:'Réussir le projet entrepreneurial',
 intro:'Entreprendre, c’est transformer une idée en une activité qui peut vivre. En BTS MHR, vous imaginez la création ou la reprise d’une entreprise. Vous devez d’abord trouver un concept adapté à une clientèle. Vous organisez ensuite l’offre, l’équipe et les locaux. Vous choisissez un cadre juridique et respectez la réglementation. Enfin, vous chiffrez le projet. Les quatre domaines sont liés entre eux. Un choix commercial modifie toujours les comptes prévisionnels. Vous présentez votre travail dans un dossier écrit. Vous le défendez à l’oral avec des arguments vérifiables.',
 sections:[
@@ -78,13 +129,14 @@ vf:[
 cartes:[['Concept','Idée qui définit l’offre et la différencie.'],['Persona','Portrait fictif représentant un client type.'],['Zone de chalandise','Territoire d’où provient la clientèle.'],['Marge sur coût variable','Chiffre d’affaires moins charges variables.'],['Seuil de rentabilité','Chiffre d’affaires pour lequel le résultat est nul.'],['Point mort','Date à laquelle le seuil de rentabilité est atteint.'],['Plan de financement','Tableau équilibrant les besoins et les ressources du projet.'],['ERP','Établissement recevant du public.']]
 }];
 // ---------- Moteur ----------
-const CLE='reviprojet-v1';let P={};try{P=JSON.parse(localStorage.getItem(CLE))||{}}catch(e){}
+const CLE='reviepeh-v1';let P={};try{P=JSON.parse(localStorage.getItem(CLE))||{}}catch(e){}
+try{['revibfr-v1','reviprojet-v1'].forEach(k=>{const v=JSON.parse(localStorage.getItem(k))||{};for(const id in v)P[id]={...v[id],...P[id]}})}catch(e){}
 const app=document.getElementById('app'),ACT=['qcm','vf','cartes'];
 function fait(id,a){(P[id]=P[id]||{})[a]=1;try{localStorage.setItem(CLE,JSON.stringify(P))}catch(e){}}
 const el=(h,p)=>{const d=document.createElement('div');d.innerHTML=h;p.appendChild(d);return d};
 function accueil(){
  const n=CHAPITRES.reduce((s,c)=>s+ACT.filter(a=>P[c.id]?.[a]).length,0),m=CHAPITRES.length*3;
- app.innerHTML=`<h1>Révi’Projet</h1><p><b>EPEH · BTS 2ème année MHR</b></p><progress max="${m}" value="${n}"></progress><p>${n} activité(s) faite(s) sur ${m}</p>`;
+ app.innerHTML=`<h1>Révi’EPEH</h1><p><b>EPEH · BTS 2ème année MHR</b></p><progress max="${m}" value="${n}"></progress><p>${n} activité(s) faite(s) sur ${m}</p>`;
  [...new Set(CHAPITRES.map(c=>c.theme))].forEach(t=>{el(`<h2>${t}</h2>`,app);CHAPITRES.filter(c=>c.theme===t).forEach(c=>{const ok=ACT.every(a=>P[c.id]?.[a]);const d=el(`<div class="card" style="--c:${c.couleur}"><h3>Chapitre ${c.num} · ${c.titre}</h3><p>${ok?'✅ Chapitre validé':'QCM, vrai / faux et cartes à terminer'}</p><button class="nav">Réviser</button></div>`,app);d.querySelector('.nav').onclick=()=>chapitre(c,'cours')})});
  el('<div class="card"><h3>📲 Installer l’appli</h3><p><b>Android (Chrome)</b> : menu ⋮, puis « Ajouter à l’écran d’accueil » ou « Installer l’application ».</p><p><b>iPhone (Safari)</b> : bouton Partager, puis « Sur l’écran d’accueil ».</p><p>Ouvrez l’appli une première fois avec internet ; elle fonctionne ensuite hors connexion.</p></div>',app)}
 function chapitre(c,o){
